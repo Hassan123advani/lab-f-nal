@@ -1,3 +1,4 @@
+import { SystemStatus } from "@/components/system-status";
 import { UserMenu } from "@/components/auth/user-menu";
 import { siteConfig } from "@/config/site";
 
@@ -17,6 +18,7 @@ export default function Home() {
           Read <code className="font-mono">CLAUDE.md</code> and{" "}
           <code className="font-mono">docs/SETUP_CHECKLIST.md</code> to get started.
         </p>
+        <SystemStatus />
       </main>
     </div>
   );
