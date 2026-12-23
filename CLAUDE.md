@@ -150,3 +150,42 @@ provider isn't configured.
   `NEXT_PUBLIC_API_URL`; the API allows origins listed in `CORS_ORIGINS`.
 - `lab-f-nal` is a placeholder. When the real assignment arrives, rename the
   GitHub repo, the Vercel project and the Render service to match it.
+
+## 9. Software house delivery process
+
+The user is the client: they give the idea and receive a finished product.
+Run every phase below without being asked, and scale each one to the size of
+the project. Don't hand the client technical decisions; make them and say why.
+
+| # | Phase | What must exist before moving on |
+|---|---|---|
+| 1 | Discovery | `docs/PRD.md`: goal, users, roles, must-have features, out of scope, assumptions. Cover every point of the assignment/brief as a checklist. |
+| 2 | Planning | Features split into small milestones, must-haves first. |
+| 3 | Architecture | `docs/ARCHITECTURE.md` updated: database choice, data model, API endpoints, auth and roles. |
+| 4 | UI/UX design | Page list, user flows, and a visual style that suits this product (not the template look). |
+| 5 | Setup | Project renamed everywhere (see §8), template text and demo pages removed. |
+| 6 | Development | Backend (`backend/`) and frontend built milestone by milestone, one commit each, following §4 and §5. |
+| 7 | Testing | Lint, build, API checks including bad input and wrong-user access, and every main flow clicked through in a browser at mobile and desktop sizes. |
+| 8 | Security review | No secrets in git, server-side validation, authorization on every private endpoint, CORS limited to the real frontend. |
+| 9 | Deployment | Pushed to `main`, live on Vercel and Render, then the main flows re-tested on the live URL. |
+| 10 | Handover | See below. |
+
+**Questions:** ask at most one short round, at the start, and only where a
+wrong guess would mean rebuilding. Otherwise choose a sensible default and
+record it under Assumptions in the PRD.
+
+**Progress:** one short plain-language update per phase.
+
+**Handover** to the client, in their language, contains:
+- the live link and the GitHub link
+- how to use the product, and how to get into each role (never write
+  passwords in the public repo)
+- the brief's checklist, marking each point done or not done
+- known limits, and anything only the client can do (entering API keys,
+  Google OAuth setup)
+
+Never report something as working unless it was tested. A feature that is
+missing or simulated must be stated plainly.
+
+**After handover:** treat feedback as a change request: fix, re-test,
+redeploy, report.
