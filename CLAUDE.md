@@ -145,7 +145,7 @@ provider isn't configured.
 ## 8. Deployment layout
 
 - **Vercel** (`lab-f-nal`): Next.js app at the repo root.
-- **Render** (`lab-f-nal-backend`): Express API in `backend/`.
+- **Render** (`lab-f-nal`): Express API in `backend/`.
 - Both deploy from `main`. The frontend finds the API through
   `NEXT_PUBLIC_API_URL`; the API allows origins listed in `CORS_ORIGINS`.
 - `lab-f-nal` is a placeholder. When the real assignment arrives, rename the

@@ -49,3 +49,18 @@ any Client Component without a loading flash on first paint.
    on import.
 3. Document the new variables' purpose in this file if they're
    non-obvious.
+
+## Deployment
+
+| Part | Host | Source |
+|---|---|---|
+| Next.js frontend | Vercel project `lab-f-nal` | repo root |
+| Express API | Render service `lab-f-nal` (https://lab-f-nal.onrender.com) | `backend/` |
+
+Pushing to `main` deploys both. The Render free plan sleeps when idle, so the
+first request after a quiet period can take around a minute.
+
+## Cache Components is off
+
+`cacheComponents` is `false` in `next.config.ts` because the root layout reads
+the session, which would otherwise need a `<Suspense>` boundary on every page.
